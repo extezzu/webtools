@@ -36,6 +36,6 @@ else if(f=='netlify'||f=='cf')o='/*\n'+h.map(([k,v])=>`  ${k}: ${v}`).join('\n')
 else if(f=='vercel')o=JSON.stringify({headers:[{source:'/(.*)',headers:h.map(([key,value])=>({key,value}))}]},null,2);
 else o=h.map(([k,v])=>`${k}: ${v}`).join('\n');out.textContent=o}
 document.querySelectorAll('select,input').forEach(e=>e.addEventListener('change',gen));gen();
-</script></main>
+</script><div class="card cta"><b>Free weekly AI prompts for work.</b> Three copy-paste prompts every Tuesday, five minutes to read. <a href="https://rainboworlds-newsletter.beehiiv.com/subscribe?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_security_headers_generator">Subscribe to AI at Work Weekly</a>.</div></main>
 <footer>Free, private tools: everything runs in your browser, nothing is uploaded. Need it for thousands of sites or on a schedule? See our cloud versions on <a href="https://apify.com/extezzu">Apify</a>. Source: <a href="https://github.com/extezzu/webtools">GitHub</a>.</footer>
 </body></html>

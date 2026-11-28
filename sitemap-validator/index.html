@@ -30,6 +30,6 @@ if(!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/.tes
 if(doc.getElementsByTagNameNS('*','priority').length||doc.getElementsByTagNameNS('*','changefreq').length)add('muted','priority/changefreq found: harmless, but Google ignores them.');
 const ok=!out.some(x=>x.includes('class="bad"'));
 res.innerHTML=`<p class="${ok?'ok':'bad'}"><b>${ok?'No blocking errors.':'Errors found.'}</b> ${isIndex?'Sitemap index':'Sitemap'} with ${locs.length} ${isIndex?'child sitemaps':'URLs'}, ${(bytes/1024).toFixed(1)} KB.</p><ul>${out.join('')}</ul>`}
-</script></main>
+</script><div class="card cta"><b>Free weekly AI prompts for work.</b> Three copy-paste prompts every Tuesday, five minutes to read. <a href="https://rainboworlds-newsletter.beehiiv.com/subscribe?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_sitemap_validator">Subscribe to AI at Work Weekly</a>.</div></main>
 <footer>Free, private tools: everything runs in your browser, nothing is uploaded. Need it for thousands of sites or on a schedule? See our cloud versions on <a href="https://apify.com/extezzu">Apify</a>. Source: <a href="https://github.com/extezzu/webtools">GitHub</a>.</footer>
 </body></html>

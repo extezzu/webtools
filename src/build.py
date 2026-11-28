@@ -26,13 +26,22 @@ def tool_schema(name, desc, path):
             "url": BASE + path, "applicationCategory": "DeveloperApplication", "operatingSystem": "Any",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
 
+SUB_URL = "https://rainboworlds-newsletter.beehiiv.com/subscribe"
+SUB_PATHS = {"security-headers-generator/", "sitemap-validator/", "utm-link-builder/"}
+def sub_block(path):
+    if path not in SUB_PATHS and not path.startswith("guides/"):
+        return ""
+    slug = path.strip("/").replace("/", "_").replace("-", "_")
+    return (f'<div class="card cta"><b>Free weekly AI prompts for work.</b> Three copy-paste prompts every Tuesday, five minutes to read. '
+            f'<a href="{SUB_URL}?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_{slug}">Subscribe to AI at Work Weekly</a>.</div>')
+
 pages = []
 for mod in sorted(os.listdir(os.path.join(os.path.dirname(__file__), "pages"))):
     ns = {}
     exec(open(os.path.join(os.path.dirname(__file__), "pages", mod)).read(), ns)
     for d in ns["PAGES"]:
         schema = d.get("schema") or (tool_schema(d["name"], d["desc"], d["path"]) if d.get("tool") else None)
-        pages.append(page(d["path"], d["title"], d["desc"], d["body"], schema))
+        pages.append(page(d["path"], d["title"], d["desc"], d["body"] + sub_block(d["path"]), schema))
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in pages: f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-11-22</lastmod></url>\n")
