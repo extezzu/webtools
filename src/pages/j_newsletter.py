@@ -1,5 +1,5 @@
-# Ссылку на форму Beehiiv вставить в SUBSCRIBE_URL после регистрации владельцем.
-SUBSCRIBE_URL = ""
+# Beehiiv subscribe page (AI at Work Weekly), double opt-in on.
+SUBSCRIBE_URL = "https://rainboworlds-newsletter.beehiiv.com/subscribe"
 _btn = (f'<a class="btn" href="{SUBSCRIBE_URL}?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_landing">Send me the first issue</a>'
         if SUBSCRIBE_URL else
         '<p><b>Opening soon.</b> Meanwhile, the same prompts run daily on <a href="https://t.me/aiatwork_daily">Telegram: AI at Work</a>.</p>')
