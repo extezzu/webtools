@@ -23,6 +23,6 @@ for(const line of u.value.split(/\n/).map(x=>x.trim()).filter(Boolean)){try{cons
 for(const [k,v] of P)url.searchParams.set(k,v);res.push(url.toString())}catch(e){w.push('Not a URL: '+line)}}
 out.value=res.join('\n');chk.innerHTML=w.length?'<p class="bad">'+w.map(x=>x.replace(/</g,'&lt;')).join('<br>')+'</p>':'<p class="ok">Ready to use.</p>'}
 [u,s,m,c,t,ct,lc].forEach(e=>e.addEventListener('input',gen));gen();
-</script></main>
+</script><div class="card cta"><b>Free weekly AI prompts for work.</b> Three copy-paste prompts every Tuesday, five minutes to read. <a href="https://rainboworlds-newsletter.beehiiv.com/subscribe?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_utm_link_builder">Subscribe to AI at Work Weekly</a>.</div></main>
 <footer>Free, private tools: everything runs in your browser, nothing is uploaded. Need it for thousands of sites or on a schedule? See our cloud versions on <a href="https://apify.com/extezzu">Apify</a>. Source: <a href="https://github.com/extezzu/webtools">GitHub</a>.</footer>
 </body></html>
