@@ -14,6 +14,7 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <div class="card"><h3><a href="robots-meta-tag-generator/">Robots meta &amp; X-Robots-Tag generator</a></h3><p>Generate noindex, nofollow and snippet directives as a meta tag or HTTP header with Apache and Nginx config.</p></div>
 <div class="card"><h3><a href="canonical-tag-generator/">Canonical tag generator</a></h3><p>Clean a URL of tracking parameters and fragments and get the rel=canonical tag and HTTP Link header.</p></div>
 <div class="card"><h3><a href="meta-description-length-checker/">Title &amp; meta description length checker</a></h3><p>Check title and description length in characters and estimated pixels, with a Google-style result preview.</p></div>
+<div class="card"><h3><a href="cron-expression-explainer/">Cron expression explainer</a></h3><p>Read a crontab schedule in plain English and see the next 10 run times in your time zone or UTC.</p></div>
 <div class="card"><h3><a href="guides/export-app-store-reviews/">Export App Store reviews</a></h3><p>How to download Apple App Store reviews for any app from every country to CSV or Excel.</p></div>
 </div>
 <h2>Creative studio</h2><ul><li><a href="studio/">AI-assisted creative studio: brand, landing page, SEO audit (concept samples)</a></li></ul>
