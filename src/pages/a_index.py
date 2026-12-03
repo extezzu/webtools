@@ -23,7 +23,7 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <div class="card"><h3><a href="breadcrumb-schema-generator/">Breadcrumb schema generator</a></h3><p>Generate BreadcrumbList JSON-LD and a matching HTML trail from a simple list.</p></div>
 <div class="card"><h3><a href="guides/export-app-store-reviews/">Export App Store reviews</a></h3><p>How to download Apple App Store reviews for any app from every country to CSV or Excel.</p></div>
 </div>
-<h2>Creative studio</h2><ul><li><a href="studio/">AI-assisted creative studio: brand, landing page, SEO audit (concept samples)</a></li></ul>
+<h2>Promotion agency</h2><ul><li><a href="studio/">Reachwell: AI-assisted promotion agency</a></li></ul>
 <h2>Guides</h2><ul>
 <li><a href="guides/check-ssl-certificate-expiry-bulk/">Check SSL certificate expiry for many domains at once</a></li>
 <li><a href="guides/find-broken-links-in-sitemap/">Find broken links and redirects in your sitemap</a></li>
