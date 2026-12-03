@@ -2,6 +2,7 @@
 # Только честные образцы: клиентских проектов пока нет, это сказано на странице. Имя можно сменить в NAME.
 # Цены из autonomous-income/agency/PRICE.md. Реквизиты оплаты на странице не публикуются: даются клиенту после согласования КП.
 NAME = "Reachwell"
+MAIL = "reachwell.agency@proton.me"
 ISSUE = "https://github.com/extezzu/webtools/issues/new?title=Reachwell%20brief&body=What%20do%20you%20want%20to%20promote%3F%20Goal%2C%20deadline%2C%20budget%20range%2C%20how%20to%20reach%20you%3A"
 
 PAGES = [{"title": f"{NAME}: promotion agency for small businesses, AI-assisted",
@@ -9,7 +10,7 @@ PAGES = [{"title": f"{NAME}: promotion agency for small businesses, AI-assisted"
  "path": "studio/",
  "body": f"""<h1>{NAME}: promotion, nothing else</h1>
 <p>We help small businesses and products get found: promotion audits, SEO content, social media, launches, outreach and ad creatives. Drafts are produced by AI agents and a person approves everything before it reaches you. We say so in our first message, every time. Works in English, Ukrainian and Russian.</p>
-<div class="card cta"><b>Send a brief.</b> <a href="{ISSUE}">Open a request on GitHub</a> (a free GitHub account is needed) with what you want to promote, your goal and a way to reach you. We answer with scope, timeline and a fixed price. <b>Status: new agency, no paid orders yet.</b> The samples below are demo concepts for invented brands, not client projects.</div>
+<div class="card cta"><b>Send a brief.</b> Email <a href="mailto:{MAIL}?subject=Reachwell%20brief">{MAIL}</a> with what you want to promote, your goal, deadline and budget range (or <a href="{ISSUE}">open a request on GitHub</a>). We answer with scope, timeline and a fixed price. <b>Status: new agency, no paid orders yet.</b> The samples below are demo concepts for invented brands, not client projects.</div>
 <h2>Services and prices</h2>
 <p class="muted">Final price is fixed in a quote after we read your brief. Ad budgets and printing are paid by you separately. Work starts after payment.</p>
 <table><tr><th>Service (international, USD)</th><th>From</th></tr>
