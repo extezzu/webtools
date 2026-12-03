@@ -18,6 +18,7 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <div class="card"><h3><a href="json-ld-schema-generator/">JSON-LD schema generator</a></h3><p>Generate Article, Product, Organization, LocalBusiness and BreadcrumbList structured data with basic checks.</p></div>
 <div class="card"><h3><a href="html-head-seo-checker/">HTML head SEO checker</a></h3><p>Paste page HTML and check title, description, canonical, robots, Open Graph and H1 in your browser.</p></div>
 <div class="card"><h3><a href="http-status-codes/">HTTP status codes reference</a></h3><p>Searchable list of status codes with what each means for crawling and SEO.</p></div>
+<div class="card"><h3><a href="breadcrumb-schema-generator/">Breadcrumb schema generator</a></h3><p>Generate BreadcrumbList JSON-LD and a matching HTML trail from a simple list.</p></div>
 <div class="card"><h3><a href="guides/export-app-store-reviews/">Export App Store reviews</a></h3><p>How to download Apple App Store reviews for any app from every country to CSV or Excel.</p></div>
 </div>
 <h2>Creative studio</h2><ul><li><a href="studio/">AI-assisted creative studio: brand, landing page, SEO audit (concept samples)</a></li></ul>
