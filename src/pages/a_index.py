@@ -21,6 +21,7 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <div class="card"><h3><a href="http-status-codes/">HTTP status codes reference</a></h3><p>Searchable list of status codes with what each means for crawling and SEO.</p></div>
 <div class="card"><h3><a href="htaccess-redirect-tester/">.htaccess redirect tester</a></h3><p>Test Redirect, RedirectMatch and RewriteRule lines and see the full redirect chain.</p></div>
 <div class="card"><h3><a href="breadcrumb-schema-generator/">Breadcrumb schema generator</a></h3><p>Generate BreadcrumbList JSON-LD and a matching HTML trail from a simple list.</p></div>
+<div class="card"><h3><a href="ads-txt-validator/">ads.txt validator</a></h3><p>Paste ads.txt and find syntax errors, invalid DIRECT/RESELLER lines, duplicates and bad variables.</p></div>
 <div class="card"><h3><a href="guides/export-app-store-reviews/">Export App Store reviews</a></h3><p>How to download Apple App Store reviews for any app from every country to CSV or Excel.</p></div>
 </div>
 <h2>Promotion agency</h2><ul><li><a href="studio/">Reachwell: AI-assisted promotion agency</a></li></ul>
