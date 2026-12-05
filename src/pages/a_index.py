@@ -28,5 +28,6 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <h2>Guides</h2><ul>
 <li><a href="guides/check-ssl-certificate-expiry-bulk/">Check SSL certificate expiry for many domains at once</a></li>
 <li><a href="guides/find-broken-links-in-sitemap/">Find broken links and redirects in your sitemap</a></li>
+<li><a href="guides/noindex-vs-robots-txt/">Noindex vs robots.txt Disallow: which removes a page from Google?</a></li>
 <li><a href="guides/export-app-store-reviews/">Export App Store reviews from all countries</a></li>
 </ul>"""}]

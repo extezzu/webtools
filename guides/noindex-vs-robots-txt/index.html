@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noindex vs robots.txt Disallow: which one removes a page from Google?</title><meta name="description" content="The difference between noindex and a robots.txt Disallow rule, why combining them backfires, and the right way to keep a page out of Google search results."><link rel="canonical" href="https://extezzu.github.io/webtools/guides/noindex-vs-robots-txt/">
+<meta property="og:title" content="Noindex vs robots.txt Disallow: which one removes a page from Google?"><meta property="og:description" content="The difference between noindex and a robots.txt Disallow rule, why combining them backfires, and the right way to keep a page out of Google search results."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Noindex vs robots.txt Disallow: which one removes a page from Google?", "description": "The difference between noindex and a robots.txt Disallow rule, why combining them backfires, and the right way to keep a page out of Google search results.", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "SiteCheck Tools"}, "mainEntityOfPage": "https://extezzu.github.io/webtools/guides/noindex-vs-robots-txt/"}</script></head><body>
+<header><a href="../../">SiteCheck Tools</a><nav><a href="../../security-headers-generator/">Security headers</a><a href="../../sitemap-validator/">Sitemap validator</a><a href="../../robots-txt-tester/">robots.txt tester</a><a href="../../open-graph-meta-tag-generator/">Meta tags</a><a href="../../guides/export-app-store-reviews/">App Store reviews</a></nav></header><main><h1>Noindex vs robots.txt Disallow</h1>
+<p>Both look like "hide this page from Google", but they do different jobs, and using the wrong one is a classic SEO mistake.</p>
+<h2>What each one does</h2>
+<ul><li><b>robots.txt <code>Disallow</code></b> tells crawlers <i>not to fetch</i> a URL. The page can still appear in search results as a bare URL (no description) if other sites link to it.</li>
+<li><b><code>noindex</code></b> (meta robots tag or <code>X-Robots-Tag</code> header) tells search engines <i>not to show</i> the page. To see it, the crawler must be allowed to fetch the page.</li></ul>
+<h2>Why combining them backfires</h2>
+<p>If a page is blocked in robots.txt, Google cannot read the <code>noindex</code> tag on it. The URL may stay in the index. To remove a page, allow crawling and serve <code>noindex</code> until it drops out; only after that, if you like, block it.</p>
+<h2>Which one should I use?</h2>
+<table><tr><th>Goal</th><th>Use</th></tr>
+<tr><td>Keep a page out of search results</td><td><code>noindex</code> (page must stay crawlable)</td></tr>
+<tr><td>Save crawl budget on endless filter or search URLs</td><td>robots.txt <code>Disallow</code></td></tr>
+<tr><td>Keep a PDF or image out of results</td><td><code>X-Robots-Tag: noindex</code> header</td></tr>
+<tr><td>Protect private data</td><td>Authentication. Neither robots.txt nor noindex is security.</td></tr>
+<tr><td>Page was removed for good</td><td>404 or 410</td></tr></table>
+<h2>Check your own site</h2>
+<ol><li>Test a URL against your robots.txt with the <a href="../../robots-txt-tester/">robots.txt tester</a>.</li>
+<li>Build the right directive with the <a href="../../robots-meta-tag-generator/">robots meta tag generator</a>.</li>
+<li>Find pages that are in your sitemap but noindexed or blocked: run the <a href="https://apify.com/extezzu/sitemap-url-validator">Sitemap URL Validator</a>, which checks every URL's status, redirects, noindex and canonical.</li></ol>
+<h2>Common mistakes</h2><ul><li>A staging <code>noindex</code> or <code>Disallow: /</code> that ships to production and removes the whole site.</li><li>Listing noindexed URLs in the sitemap: it sends mixed signals.</li><li>Using <code>noindex</code> in robots.txt: Google stopped supporting that in 2019.</li></ul><div class="card cta"><b>Free weekly AI prompts for work.</b> Three copy-paste prompts every Tuesday, five minutes to read. <a href="https://rainboworlds-newsletter.beehiiv.com/subscribe?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_guides_noindex_vs_robots_txt">Subscribe to AI at Work Weekly</a>.</div></main>
+<footer>Free, private tools: everything runs in your browser, nothing is uploaded. Need it for thousands of sites or on a schedule? See our cloud versions on <a href="https://apify.com/extezzu">Apify</a>. Source: <a href="https://github.com/extezzu/webtools">GitHub</a>.</footer>
+</body></html>
