@@ -18,7 +18,6 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <div class="card"><h3><a href="cron-expression-explainer/">Cron expression explainer</a></h3><p>Read a crontab schedule in plain English and see the next 10 run times in your time zone or UTC.</p></div>
 <div class="card"><h3><a href="json-ld-schema-generator/">JSON-LD schema generator</a></h3><p>Generate Article, Product, Organization, LocalBusiness and BreadcrumbList structured data with basic checks.</p></div>
 <div class="card"><h3><a href="html-head-seo-checker/">HTML head SEO checker</a></h3><p>Paste page HTML and check title, description, canonical, robots, Open Graph and H1 in your browser.</p></div>
-<div class="card"><h3><a href="http-status-codes/">HTTP status codes reference</a></h3><p>Searchable list of status codes with what each means for crawling and SEO.</p></div>
 <div class="card"><h3><a href="htaccess-redirect-tester/">.htaccess redirect tester</a></h3><p>Test Redirect, RedirectMatch and RewriteRule lines and see the full redirect chain.</p></div>
 <div class="card"><h3><a href="breadcrumb-schema-generator/">Breadcrumb schema generator</a></h3><p>Generate BreadcrumbList JSON-LD and a matching HTML trail from a simple list.</p></div>
 <div class="card"><h3><a href="ads-txt-validator/">ads.txt validator</a></h3><p>Paste ads.txt and find syntax errors, invalid DIRECT/RESELLER lines, duplicates and bad variables.</p></div>

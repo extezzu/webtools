@@ -2,7 +2,7 @@ PAGES = [{"tool": True, "name": ".htaccess redirect tester", "path": "htaccess-r
  "title": ".htaccess Redirect Tester: test Redirect, RedirectMatch and RewriteRule (free)",
  "desc": "Free .htaccess redirect tester. Paste your Redirect, RedirectMatch and RewriteRule lines, enter a URL, and see which rule fires, the status code and the full redirect chain. Runs in your browser.",
  "body": r"""<h1>.htaccess redirect tester</h1>
-<p>Paste your redirect rules, enter a path or URL, and see which rule matches first, the status code and the whole chain of hops, including loops. Supported: <code>Redirect</code>, <code>RedirectMatch</code> and <code>RewriteRule</code> with an <code>R</code> flag. Nothing is uploaded and the tool never requests your site. To write rules from scratch use the <a href="../301-redirect-generator/">301 redirect generator</a>; to check what a live URL really returns see the <a href="../http-status-codes/">HTTP status codes reference</a>.</p>
+<p>Paste your redirect rules, enter a path or URL, and see which rule matches first, the status code and the whole chain of hops, including loops. Supported: <code>Redirect</code>, <code>RedirectMatch</code> and <code>RewriteRule</code> with an <code>R</code> flag. Nothing is uploaded and the tool never requests your site. To write rules from scratch use the <a href="../301-redirect-generator/">301 redirect generator</a>; to check what a live URL really returns see the <a href="../http-status-code-lookup/">HTTP status codes reference</a>.</p>
 <div class="card"><label>Rules</label><textarea id="r" style="min-height:170px">Redirect 301 /old-page /new-page
 Redirect gone /retired
 RedirectMatch 301 ^/blog/(\d{4})/(.*)$ /articles/$2

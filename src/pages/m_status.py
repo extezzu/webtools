@@ -1,4 +1,4 @@
-PAGES = [{"tool": True, "name": "HTTP status codes reference", "path": "http-status-codes/",
+PAGES = [{"canonical": "http-status-code-lookup/", "tool": True, "name": "HTTP status codes reference", "path": "http-status-codes/",
  "title": "HTTP Status Codes List with SEO Meaning: 200, 301, 404, 410, 503 (searchable)",
  "desc": "Searchable list of HTTP status codes with plain explanations and what each means for SEO and crawling: 200, 301, 302, 304, 404, 410, 429, 500, 503 and more.",
  "body": r"""<h1>HTTP status codes reference</h1>
