@@ -6,13 +6,13 @@ NAV = [("security-headers-generator/", "Security headers"), ("sitemap-validator/
 
 FOOT = 'Free, private tools: everything runs in your browser, nothing is uploaded. Need it for thousands of sites or on a schedule? See our cloud versions on <a href="https://apify.com/extezzu">Apify</a>. Source: <a href="https://github.com/extezzu/webtools">GitHub</a>.'
 
-def page(path, title, desc, body, schema=None, lang="en", head="", footer=None):
+def page(path, title, desc, body, schema=None, lang="en", head="", footer=None, canonical=None):
     depth = path.count("/")
     rel = "../" * depth
     nav = "".join(f'<a href="{rel}{h}">{t}</a>' for h, t in NAV)
     sd = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
     html = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{path}">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{BASE}{canonical or path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <link rel="stylesheet" href="{rel}style.css">{head}{sd}</head><body>
 <header><a href="{rel}">SiteCheck Tools</a><nav>{nav}</nav></header><main>{body}</main>
@@ -38,15 +38,20 @@ def sub_block(path):
             f'<a href="{SUB_URL}?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_{slug}">Subscribe to AI at Work Weekly</a>.</div>')
 
 pages = []
+canon_only = set()
 for mod in sorted(os.listdir(os.path.join(os.path.dirname(__file__), "pages"))):
     ns = {}
     exec(open(os.path.join(os.path.dirname(__file__), "pages", mod)).read(), ns)
     for d in ns["PAGES"]:
         schema = d.get("schema") or (tool_schema(d["name"], d["desc"], d["path"]) if d.get("tool") else None)
-        pages.append(page(d["path"], d["title"], d["desc"], d["body"] + sub_block(d["path"]), schema, d.get("lang","en"), d.get("head",""), d.get("footer")))
+        pages.append(page(d["path"], d["title"], d["desc"], d["body"] + sub_block(d["path"]), schema, d.get("lang","en"), d.get("head",""), d.get("footer"), d.get("canonical")))
+    for d in ns["PAGES"]:
+        if d.get("canonical"): canon_only.add(d["path"])
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for p in pages: f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-11-22</lastmod></url>\n")
+    for p in pages:
+        if p in canon_only: continue
+        f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-11-22</lastmod></url>\n")
     f.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 print(len(pages), "pages")
