@@ -30,4 +30,6 @@ PAGES = [{"path": "", "title": "SiteCheck Tools: free security headers, sitemap 
 <li><a href="guides/find-broken-links-in-sitemap/">Find broken links and redirects in your sitemap</a></li>
 <li><a href="guides/noindex-vs-robots-txt/">Noindex vs robots.txt Disallow: which removes a page from Google?</a></li>
 <li><a href="guides/export-app-store-reviews/">Export App Store reviews from all countries</a></li>
+<li><a href="guides/fastapi-saas-backend-checklist/">FastAPI SaaS backend checklist: auth, teams, API keys, billing</a></li>
+<li><a href="newsletter/">AI at Work Weekly: free prompts every Tuesday</a></li>
 </ul>"""}]
