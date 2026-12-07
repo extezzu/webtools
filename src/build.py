@@ -1,4 +1,12 @@
-import json, os, sys
+import json, os, sys, subprocess
+def lastmod(srcfile):
+    # date of the last commit that touched the page's source module
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", srcfile], capture_output=True, text=True,
+                             cwd=os.path.dirname(os.path.abspath(srcfile))).stdout.strip()
+        return out or "2026-11-22"
+    except Exception:
+        return "2026-11-22"
 BASE = "https://extezzu.github.io/webtools/"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 NAV = [("security-headers-generator/", "Security headers"), ("sitemap-validator/", "Sitemap validator"),
@@ -38,20 +46,23 @@ def sub_block(path):
             f'<a href="{SUB_URL}?utm_source=webtools&amp;utm_medium=referral&amp;utm_campaign=newsletter_{slug}">Subscribe to AI at Work Weekly</a>.</div>')
 
 pages = []
+PAGE_LM = {}
 canon_only = set()
 for mod in sorted(os.listdir(os.path.join(os.path.dirname(__file__), "pages"))):
     ns = {}
     exec(open(os.path.join(os.path.dirname(__file__), "pages", mod)).read(), ns)
     for d in ns["PAGES"]:
+        PAGE_LM[d["path"]] = lastmod(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages", mod))
         schema = d.get("schema") or (tool_schema(d["name"], d["desc"], d["path"]) if d.get("tool") else None)
         pages.append(page(d["path"], d["title"], d["desc"], d["body"] + sub_block(d["path"]), schema, d.get("lang","en"), d.get("head",""), d.get("footer"), d.get("canonical")))
     for d in ns["PAGES"]:
         if d.get("canonical"): canon_only.add(d["path"])
+LM = PAGE_LM
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in pages:
         if p in canon_only: continue
-        f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>2026-11-22</lastmod></url>\n")
+        f.write(f"  <url><loc>{BASE}{p}</loc><lastmod>{LM[p]}</lastmod></url>\n")
     f.write("</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 print(len(pages), "pages")
